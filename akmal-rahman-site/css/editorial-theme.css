@@ -193,10 +193,8 @@ header.opened .menu_button .sb_inner svg.fill path {
 
 /* Explore CTA on WebGL stage — high-contrast dark obsidian plate with crisp ivory label */
 .lb_set .lb_inner {
-  background: rgba(17, 16, 15, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(235, 229, 222, 0.36);
+  background: rgba(17, 16, 15, 0.86);
+  border: 1px solid rgba(235, 229, 222, 0.38);
   transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

@@ -970,7 +970,7 @@ function init() {
 				glParams.transSceneB = 1
 				glParams.transSceneC = 1
 
-				setText('mentorship','Mentor', 'scene_a', 'scene_b')
+				setText('cmo', 'CMO', 'scene_b scene_c scene_d', 'scene_a')
 
 				glProgTL.pause();
 
@@ -1264,18 +1264,18 @@ function initPlans() {
 	const bgTextureLoader = new THREE.TextureLoader();
 
 	const activeLayers = [
-		{ idx: 1,  file: '1-1',  scene: 1, role: 'bg',  z: 0,   scale: 1.04,   critical: true },
-		{ idx: 6,  file: '1-6',  scene: 1, role: 'mid', z: 260, scale: 0.6885, critical: true },
-		{ idx: 4,  file: '1-4',  scene: 1, role: 'fg',  z: 440, scale: 0.4725, critical: true },
-		{ idx: 7,  file: '2-7',  scene: 2, role: 'bg',  z: 0,   scale: 1.04,   critical: false },
-		{ idx: 9,  file: '2-9',  scene: 2, role: 'mid', z: 260, scale: 0.6885, critical: false },
-		{ idx: 11, file: '2-11', scene: 2, role: 'fg',  z: 440, scale: 0.4725, critical: false },
-		{ idx: 13, file: '3-13', scene: 3, role: 'bg',  z: 0,   scale: 1.04,   critical: false },
-		{ idx: 16, file: '3-16', scene: 3, role: 'mid', z: 260, scale: 0.6885, critical: false },
-		{ idx: 18, file: '3-18', scene: 3, role: 'fg',  z: 440, scale: 0.4725, critical: false },
-		{ idx: 20, file: '4-20', scene: 4, role: 'bg',  z: 0,   scale: 1.04,   critical: false },
-		{ idx: 25, file: '4-25', scene: 4, role: 'mid', z: 260, scale: 0.6885, critical: false },
-		{ idx: 24, file: '4-24', scene: 4, role: 'fg',  z: 440, scale: 0.4725, critical: false },
+		{ idx: 1,  file: '1-1',  scene: 1, role: 'bg',  z: 0,   scale: 1.06,   critical: true,  mobileOffsetX: 0 },
+		{ idx: 6,  file: '1-6',  scene: 1, role: 'mid', z: 260, scale: 0.6885, critical: true,  mobileOffsetX: -125 },
+		{ idx: 4,  file: '1-4',  scene: 1, role: 'fg',  z: 440, scale: 0.4725, critical: true,  mobileOffsetX: 0 },
+		{ idx: 7,  file: '2-7',  scene: 2, role: 'bg',  z: 0,   scale: 1.06,   critical: false, mobileOffsetX: 0 },
+		{ idx: 9,  file: '2-9',  scene: 2, role: 'mid', z: 260, scale: 0.6885, critical: false, mobileOffsetX: -320 },
+		{ idx: 11, file: '2-11', scene: 2, role: 'fg',  z: 440, scale: 0.4725, critical: false, mobileOffsetX: 0 },
+		{ idx: 13, file: '3-13', scene: 3, role: 'bg',  z: 0,   scale: 1.06,   critical: false, mobileOffsetX: 0 },
+		{ idx: 16, file: '3-16', scene: 3, role: 'mid', z: 260, scale: 0.6885, critical: false, mobileOffsetX: 165 },
+		{ idx: 18, file: '3-18', scene: 3, role: 'fg',  z: 440, scale: 0.4725, critical: false, mobileOffsetX: 0 },
+		{ idx: 20, file: '4-20', scene: 4, role: 'bg',  z: 0,   scale: 1.06,   critical: false, mobileOffsetX: 0 },
+		{ idx: 25, file: '4-25', scene: 4, role: 'mid', z: 260, scale: 0.6885, critical: false, mobileOffsetX: 165 },
+		{ idx: 24, file: '4-24', scene: 4, role: 'fg',  z: 440, scale: 0.4725, critical: false, mobileOffsetX: 0 },
 	];
 
 	for (const layer of activeLayers) {
@@ -1286,6 +1286,8 @@ function initPlans() {
 		materials[i] = new THREE.MeshBasicMaterial({ map: textures[i], transparent: true });
 		meshes[i] = new THREE.Mesh(planes[i], materials[i]);
 		meshes[i].userData.layerRole = layer.role;
+		meshes[i].userData.baseScale = layer.scale;
+		meshes[i].userData.mobileOffsetX = layer.mobileOffsetX;
 		setMesh(meshes[i], layer.z, 'pos');
 		setMesh(meshes[i], layer.scale, 'scale');
 		sceneGroup[layer.scene].add(meshes[i]);
@@ -1331,7 +1333,7 @@ function initPlans() {
 
 			.call(function(){
 
-				setText('mentorship','Mentor', 'scene_a', 'scene_b')
+				setText('cmo', 'CMO', 'scene_b scene_c scene_d', 'scene_a')
 
 			})
 
@@ -1522,7 +1524,7 @@ function initPlans() {
 
 			.call(function(){
 
-				setText('cmo', 'CMO', 'scene_c', 'scene_a')
+				setText('cmo', 'CMO', 'scene_c scene_d', 'scene_a')
 
 				resetScene(1)
 
@@ -1708,7 +1710,7 @@ function initPlans() {
 
 			.call(function(){
 
-				setText('journey','Journey', 'scene_a', 'scene_c')
+				setText('builder','Builder', 'scene_d', 'scene_c')
 
 			})
 
@@ -1766,7 +1768,7 @@ function initPlans() {
 
 			.call(function(){
 
-				setText('builder','Builder', 'scene_a', 'scene_d')
+				setText('journey','Journey', 'scene_a', 'scene_d')
 
 				resetScene(4)
 
@@ -1979,9 +1981,7 @@ function setText(a, b, oldClass, newClass) {
 
 	$('.lb_text strong').html(b)
 
-	$('.lb_set').removeClass(oldClass)
-
-	$('.lb_set').addClass(newClass)
+	$('.lb_set').removeClass('scene_a scene_b scene_c scene_d').addClass(newClass)
 
 }
 
@@ -2018,6 +2018,7 @@ const stage = {
   sceneGroup,
   initPlans,
   ratio,
+  sizes,
   transition,
   glParams,
   transitionParams,

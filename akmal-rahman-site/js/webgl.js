@@ -59,12 +59,16 @@ export function ChapterScene(number, stage) {
 
 			if(stage.transitionParams.transition2 < 1) {
 
-				if(stage.isExp && !stage.isMobile) {
+				const isNarrowPortrait = stage.sizes && stage.sizes.width < 768;
+				const grp = stage.sceneGroup[number];
+
+				if(stage.isExp && !stage.isMobile && !isNarrowPortrait) {
 					stage.camera.position.z += ( stage.mouseZ - stage.camera.position.z ) * 0.05;
 					stage.camera.position.x += ( stage.mouseX - stage.camera.position.x ) * 0.08;
-					stage.camera.position.y += ( - stage.mouseY - stage.camera.position.y ) * 0.08;
+					const clampedMouseY = Math.max(-4.5, Math.min(6.5, stage.mouseY));
+					stage.camera.position.y += ( -clampedMouseY - stage.camera.position.y ) * 0.08;
+					stage.camera.position.y = Math.max(-6.5, Math.min(3.5, stage.camera.position.y));
 
-					const grp = stage.sceneGroup[number];
 					if (grp && grp.children) {
 						const normX = stage.camera.position.x;
 						const normY = stage.camera.position.y;
@@ -72,9 +76,39 @@ export function ChapterScene(number, stage) {
 							const child = grp.children[c];
 							const role = child.userData && child.userData.layerRole;
 							if (!role) continue;
-							const mult = role === 'bg' ? -0.35 : (role === 'mid' ? 0.15 : 0.75);
-							child.position.x = normX * mult;
-							child.position.y = normY * mult;
+							if (child.userData.baseScale) {
+								child.scale.set(child.userData.baseScale, child.userData.baseScale, child.userData.baseScale);
+							}
+							const multX = role === 'bg' ? -0.35 : (role === 'mid' ? 0.15 : 0.75);
+							child.position.x = normX * multX;
+							if (role === 'mid') {
+								// Clamp <= 0 so bottom crop never floats & head stays clear of top header
+								child.position.y = Math.min(0, -6 + normY * 0.12);
+							} else if (role === 'fg') {
+								child.position.y = Math.min(0, normY * 0.45);
+							} else {
+								child.position.y = normY * -0.25;
+							}
+						}
+					}
+				} else if (isNarrowPortrait && grp && grp.children) {
+					stage.camera.position.set(0, 0, stage.perspective);
+					for (let c = 0; c < grp.children.length; c++) {
+						const child = grp.children[c];
+						const role = child.userData && child.userData.layerRole;
+						if (!role) continue;
+						if (role === 'mid') {
+							child.position.x = child.userData.mobileOffsetX || 0;
+							const ms = (child.userData.baseScale || 0.6885) * 0.88;
+							child.scale.set(ms, ms, ms);
+							// Keep bottom edge flush when scaled down 12%
+							child.position.y = -42;
+						} else {
+							child.position.x = 0;
+							child.position.y = 0;
+							if (child.userData.baseScale) {
+								child.scale.set(child.userData.baseScale, child.userData.baseScale, child.userData.baseScale);
+							}
 						}
 					}
 				}
