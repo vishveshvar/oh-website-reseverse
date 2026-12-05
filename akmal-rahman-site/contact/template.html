@@ -1,0 +1,126 @@
+<div data-scroll-container id="getMeta" data-title="Akmal Rahman – Contact &amp; Booking">
+  <div data-scroll-section>
+    <i class="full_bg body_texture bg_texture load_bg_alt" data-src="../../images/paper-texture.png"></i>
+    <main style="visibility:hidden">
+      <div class="ak_editorial_wrap">
+        <div class="ak_split_shell">
+          <aside class="ak_split_rail" aria-label="Contact index">
+            <span class="ak_rail_index">Direct</span>
+            <h2 class="ak_rail_title">Chennai, India · IST</h2>
+            <nav class="ak_rail_nav">
+              <a href="#contact-booking" data-ak-jump="#contact-booking">Book or Apply</a>
+              <a href="#contact-direct" data-ak-jump="#contact-direct">Direct Channels</a>
+            </nav>
+          </aside>
+
+          <div class="ak_split_main">
+            <div>
+              <div class="ak_kicker">Chennai, India · IST</div>
+              <h1 class="ak_display">Start a direct conversation.</h1>
+              <p class="ak_lead">
+                Choose the track that matches what you need: a 30-minute Fractional CMO conversation with zero pitch decks, or an application for one of four monthly mentorship seats.
+              </p>
+            </div>
+
+            <div id="contact-booking" style="margin-top:44px;">
+              <div class="ak_tabs" role="tablist">
+                <button type="button" class="ak_tab_btn is-active" data-ak-tab="cmo">Book 30-Min CMO Call · No Decks</button>
+                <button type="button" class="ak_tab_btn" data-ak-tab="mentorship">Apply for Mentorship</button>
+              </div>
+            </div>
+
+            <div class="ak_grid_2" style="align-items:start;">
+              <div class="ak_form_box" style="margin-top:0;">
+                <div id="ak-panel-cmo">
+                  <div class="ak_kicker" id="ak-cmo-step-tag" style="color:var(--ak-copper);">Step 01 / 02 · Details</div>
+                  <form id="ak-cmo-form" class="ak_form" novalidate>
+                    <div id="ak-cmo-step-1" class="ak_form">
+                      <div class="ak_field">
+                        <label for="cmo-name">Name &amp; Role</label>
+                        <input id="cmo-name" type="text" placeholder="e.g. Rohan Mehta, Founder" required />
+                      </div>
+                      <div class="ak_field">
+                        <label for="cmo-company">Company</label>
+                        <input id="cmo-company" type="text" placeholder="Company &amp; URL" required />
+                      </div>
+                      <div class="ak_field">
+                        <label for="cmo-email">Work Email</label>
+                        <input id="cmo-email" type="email" placeholder="you@company.com" required />
+                      </div>
+                      <div>
+                        <button type="button" id="ak-cmo-next" class="ak_btn_submit">Continue to Schedule →</button>
+                      </div>
+                    </div>
+
+                    <div id="ak-cmo-step-2" class="ak_form" style="display:none;">
+                      <div class="ak_field">
+                        <label for="cmo-window">Preferred Window (IST)</label>
+                        <select id="cmo-window">
+                          <option>Morning (10:00 AM – 12:30 PM IST)</option>
+                          <option>Afternoon (2:30 PM – 5:00 PM IST)</option>
+                          <option>Evening (5:30 PM – 7:00 PM IST)</option>
+                        </select>
+                      </div>
+                      <div class="ak_field">
+                        <label for="cmo-day">Preferred Day</label>
+                        <input id="cmo-day" type="text" placeholder="e.g. This Thursday" required />
+                      </div>
+                      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <button type="button" id="ak-cmo-back" class="ak_btn_submit">← Back</button>
+                        <button type="submit" class="ak_btn_submit">Confirm 30-Min Call →</button>
+                      </div>
+                    </div>
+                    <div id="ak-cmo-feedback" class="ak_form_feedback" hidden></div>
+                  </form>
+                </div>
+
+                <div id="ak-panel-mentorship" style="display:none;">
+                  <div class="ak_kicker" style="color:var(--ak-copper);">4 Seats / Month · Direct Review</div>
+                  <form id="ak-contact-mentorship-form" class="ak_form" novalidate>
+                    <div class="ak_field">
+                      <label for="cm-name">Name &amp; Role</label>
+                      <input id="cm-name" type="text" placeholder="e.g. Priya Nair, Marketing Lead" required />
+                    </div>
+                    <div class="ak_field">
+                      <label for="cm-bottleneck">Biggest Marketing Bottleneck</label>
+                      <textarea id="cm-bottleneck" rows="3" placeholder="What are you trying to solve right now?" required></textarea>
+                    </div>
+                    <div class="ak_field">
+                      <label for="cm-url">LinkedIn / Company URL</label>
+                      <input id="cm-url" type="url" placeholder="https://linkedin.com/in/..." required />
+                    </div>
+                    <div>
+                      <button type="submit" class="ak_btn_submit">Apply for Mentorship →</button>
+                    </div>
+                    <div id="ak-contact-mentor-feedback" class="ak_form_feedback" hidden></div>
+                  </form>
+                </div>
+              </div>
+
+              <div id="contact-direct" class="ak_plate" style="gap:18px;">
+                <span class="ak_row_meta">Direct Contact</span>
+                <h3>Reach Akmal Directly</h3>
+                <p>Chennai, India · IST</p>
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:4px;">
+                  <a href="mailto:akmal@eyelevelstudio.in" data-ajax="false" class="ak_contact_email_link">akmal@eyelevelstudio.in</a>
+                  <button type="button" id="ak-copy-email" class="ak_btn_submit" style="padding:9px 16px;">Copy Email</button>
+                </div>
+                <p style="margin-top:4px;"><a href="tel:+919789099499" data-ajax="false" style="font-weight:600;">+91 97890 99499</a></p>
+                <div class="ak_pills" style="margin-top:8px;">
+                  <a href="https://www.linkedin.com/in/akmalrahman/" target="_blank" rel="noopener noreferrer" data-ajax="false" class="ak_pill">LinkedIn ↗</a>
+                  <a href="https://medium.com/@akmalrahman" target="_blank" rel="noopener noreferrer" data-ajax="false" class="ak_pill">Medium ↗</a>
+                  <a href="https://eyelevelstudio.in/" target="_blank" rel="noopener noreferrer" data-ajax="false" class="ak_pill">EyeLevel Growth Studio ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="ak_back_bar">
+              <a href="/" data-url="/" data-ajax="true" class="ak_btn_submit">← Back to Chapters</a>
+              <a href="/faq" data-url="/faq/template.html" data-ajax="true" class="ak_btn_submit">Read FAQs →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
